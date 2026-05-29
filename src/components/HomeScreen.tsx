@@ -28,93 +28,56 @@ export default function HomeScreen({ user, onCreateGame, onJoinGame }: HomeScree
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center">
-        {/* Wavy black overlay edges */}
-        <div className="absolute inset-0 z-0">
-          <svg className="absolute top-0 left-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
+      <section className="relative min-h-screen flex flex-col items-center justify-center p-4">
+        {/* Animated Snake-like wavy background hugging the center */}
+        <div className="absolute inset-0 z-0 bg-neutral-900">
+          <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 900">
             <defs>
-              <radialGradient id="heroGrad" cx="50%" cy="50%" r="70%">
-                <stop offset="0%" stopColor="transparent" />
-                <stop offset="75%" stopColor="rgba(0,0,0,0.3)" />
-                <stop offset="100%" stopColor="rgba(0,0,0,0.95)" />
-              </radialGradient>
+              <filter id="heroBlur">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="40" />
+              </filter>
             </defs>
-            {/* Wavy snake-like black border top */}
+            
+            {/* Large Black Snake Wrap */}
             <motion.path
-              d="M0,0 L1440,0 L1440,80 C1200,80 1100,120 900,100 C700,80 600,130 400,110 C200,90 100,130 0,100 Z"
+              d="M0,0 L1440,0 L1440,900 L0,900 Z M100,100 C300,50 1100,50 1340,100 C1400,300 1400,600 1340,800 C1100,850 300,850 100,800 C40,600 40,300 100,100 Z"
               fill="black"
+              fillRule="evenodd"
               animate={{
                 d: [
-                  "M0,0 L1440,0 L1440,80 C1200,80 1100,120 900,100 C700,80 600,130 400,110 C200,90 100,130 0,100 Z",
-                  "M0,0 L1440,0 L1440,90 C1200,70 1100,110 900,90 C700,70 600,120 400,100 C200,80 100,120 0,90 Z",
-                  "M0,0 L1440,0 L1440,80 C1200,80 1100,120 900,100 C700,80 600,130 400,110 C200,90 100,130 0,100 Z",
-                ]
-              }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            {/* Wavy snake-like black border bottom */}
-            <motion.path
-              d="M0,900 L1440,900 L1440,820 C1200,820 1100,780 900,800 C700,820 600,770 400,790 C200,810 100,770 0,800 Z"
-              fill="black"
-              animate={{
-                d: [
-                  "M0,900 L1440,900 L1440,820 C1200,820 1100,780 900,800 C700,820 600,770 400,790 C200,810 100,770 0,800 Z",
-                  "M0,900 L1440,900 L1440,810 C1200,830 1100,790 900,810 C700,830 600,780 400,800 C200,820 100,780 0,810 Z",
-                  "M0,900 L1440,900 L1440,820 C1200,820 1100,780 900,800 C700,820 600,770 400,790 C200,810 100,770 0,800 Z",
-                ]
-              }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            {/* Left wavy border */}
-            <motion.path
-              d="M0,0 L0,900 L100,900 C80,750 120,650 100,450 C80,250 120,150 100,0 Z"
-              fill="black"
-              animate={{
-                d: [
-                  "M0,0 L0,900 L100,900 C80,750 120,650 100,450 C80,250 120,150 100,0 Z",
-                  "M0,0 L0,900 L110,900 C90,750 130,650 110,450 C90,250 130,150 110,0 Z",
-                  "M0,0 L0,900 L100,900 C80,750 120,650 100,450 C80,250 120,150 100,0 Z",
-                ]
-              }}
-              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            {/* Right wavy border */}
-            <motion.path
-              d="M1440,0 L1440,900 L1340,900 C1360,750 1320,650 1340,450 C1360,250 1320,150 1340,0 Z"
-              fill="black"
-              animate={{
-                d: [
-                  "M1440,0 L1440,900 L1340,900 C1360,750 1320,650 1340,450 C1360,250 1320,150 1340,0 Z",
-                  "M1440,0 L1440,900 L1330,900 C1350,750 1310,650 1330,450 C1350,250 1310,150 1330,0 Z",
-                  "M1440,0 L1440,900 L1340,900 C1360,750 1320,650 1340,450 C1360,250 1320,150 1340,0 Z",
+                  "M0,0 L1440,0 L1440,900 L0,900 Z M100,100 C300,50 1100,50 1340,100 C1400,300 1400,600 1340,800 C1100,850 300,850 100,800 C40,600 40,300 100,100 Z",
+                  "M0,0 L1440,0 L1440,900 L0,900 Z M120,120 C320,70 1120,70 1320,120 C1380,320 1380,580 1320,780 C1120,830 320,830 120,780 C60,580 60,320 120,120 Z",
+                  "M0,0 L1440,0 L1440,900 L0,900 Z M100,100 C300,50 1100,50 1340,100 C1400,300 1400,600 1340,800 C1100,850 300,850 100,800 C40,600 40,300 100,100 Z",
                 ]
               }}
               transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <rect width="1440" height="900" fill="url(#heroGrad)" />
           </svg>
         </div>
 
-        {/* Prison image */}
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: 'url(/prison-hero.jpg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        />
-        {/* Dark overlay on image edges */}
-        <div
-          className="absolute inset-0 z-1"
-          style={{
-            background: 'radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.95) 100%)',
-          }}
-        />
+        {/* Central Card with Image */}
+        <div className="relative z-10 w-full max-w-5xl h-[80vh] rounded-[40px] overflow-hidden border border-white/5 shadow-2xl flex flex-col items-center justify-center">
 
-        {/* Content */}
-        <div className="relative z-10 text-center px-4 mt-20">
+          {/* Prison image */}
+          <div
+            className="absolute inset-0 z-0"
+            style={{
+              backgroundImage: 'url(/prison-hero.jpg)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
+          {/* Dark overlay on image edges */}
+          <div
+            className="absolute inset-0 z-1"
+            style={{
+              background: 'radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.95) 100%)',
+            }}
+          />
+
+          {/* Content */}
+          <div className="relative z-10 text-center px-4">
           <motion.h1
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -227,6 +190,7 @@ export default function HomeScreen({ user, onCreateGame, onJoinGame }: HomeScree
               </motion.div>
             )}
           </motion.div>
+        </div>
         </div>
 
         {/* Scroll indicator */}

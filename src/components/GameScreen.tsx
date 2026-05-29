@@ -66,41 +66,32 @@ export default function GameScreen({ user, socket, room: initialRoom }: GameScre
           }}
         />
 
-        {/* Dark overlay with wavy edges */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse 65% 55% at 50% 50%, transparent 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0.97) 100%)',
-          }}
-        />
-
-        {/* Wavy overlay top and bottom */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <svg className="absolute top-0 left-0 w-full" height="120" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        {/* Large Black Snake Wrap for Game Screen */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 900">
             <motion.path
-              d="M0,0 L1440,0 L1440,60 C1100,90 800,40 500,70 C300,90 150,50 0,70 Z"
+              d="M0,0 L1440,0 L1440,900 L0,900 Z M120,80 C320,30 1120,30 1320,80 C1380,280 1380,620 1320,820 C1120,870 320,870 120,820 C60,620 60,280 120,80 Z"
               fill="black"
-              animate={{ d: [
-                "M0,0 L1440,0 L1440,60 C1100,90 800,40 500,70 C300,90 150,50 0,70 Z",
-                "M0,0 L1440,0 L1440,55 C1100,80 800,45 500,65 C300,85 150,55 0,65 Z",
-                "M0,0 L1440,0 L1440,60 C1100,90 800,40 500,70 C300,90 150,50 0,70 Z",
-              ]}}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          </svg>
-          <svg className="absolute bottom-0 left-0 w-full" height="120" viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <motion.path
-              d="M0,120 L1440,120 L1440,60 C1100,30 800,80 500,50 C300,30 150,70 0,50 Z"
-              fill="black"
-              animate={{ d: [
-                "M0,120 L1440,120 L1440,60 C1100,30 800,80 500,50 C300,30 150,70 0,50 Z",
-                "M0,120 L1440,120 L1440,65 C1100,35 800,75 500,55 C300,35 150,65 0,55 Z",
-                "M0,120 L1440,120 L1440,60 C1100,30 800,80 500,50 C300,30 150,70 0,50 Z",
-              ]}}
-              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              fillRule="evenodd"
+              animate={{
+                d: [
+                  "M0,0 L1440,0 L1440,900 L0,900 Z M120,80 C320,30 1120,30 1320,80 C1380,280 1380,620 1320,820 C1120,870 320,870 120,820 C60,620 60,280 120,80 Z",
+                  "M0,0 L1440,0 L1440,900 L0,900 Z M140,100 C340,50 1140,50 1300,100 C1360,300 1360,600 1300,800 C1140,850 340,850 140,800 C80,600 80,300 140,100 Z",
+                  "M0,0 L1440,0 L1440,900 L0,900 Z M120,80 C320,30 1120,30 1320,80 C1380,280 1380,620 1320,820 C1120,870 320,870 120,820 C60,620 60,280 120,80 Z",
+                ]
+              }}
+              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
             />
           </svg>
         </div>
+
+        {/* Dark overlay with vignette */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse 75% 75% at 50% 50%, transparent 0%, rgba(0,0,0,0.6) 80%, rgba(0,0,0,1) 100%)',
+          }}
+        />
 
         {/* Scenario content */}
         <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-24">

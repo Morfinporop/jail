@@ -29,24 +29,30 @@ const io = new Server(server, {
 app.use(cors({ origin: '*' }));
 app.use(express.json());
 
+// Health check - place it BEFORE static files to ensure it's always fast
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
 // Serve static files from dist
 const distPath = path.join(__dirname, '..', 'dist');
 app.use(express.static(distPath));
-
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
-});
 
 // PostgreSQL connection
 let pool = null;
 
 if (process.env.DATABASE_URL) {
-  pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false },
-  });
-  console.log('✅ PostgreSQL configured');
+  try {
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false },
+      connectionTimeoutMillis: 5000, // Don't block forever
+    });
+    console.log('✅ PostgreSQL pool created');
+  } catch (err) {
+    console.error('❌ PostgreSQL connection error:', err.message);
+    pool = null;
+  }
 } else {
   console.log('⚠️ No DATABASE_URL - running without database');
 }

@@ -80,39 +80,64 @@ export default function AuthScreen({ onLogin }: AuthScreenProps) {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
-      {/* Animated wavy background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
+      {/* Animated Snake-like wavy background */}
+      <div className="absolute inset-0 z-0 bg-[#0f0f0f]">
+        <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 900">
           <defs>
-            <radialGradient id="radGrad" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stopColor="#1a1a1a" />
+            <linearGradient id="snakeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#000000" />
+              <stop offset="50%" stopColor="#0a0a0a" />
               <stop offset="100%" stopColor="#000000" />
-            </radialGradient>
+            </linearGradient>
+            <filter id="blurFilter">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="20" />
+            </filter>
           </defs>
-          <rect width="1440" height="900" fill="url(#radGrad)" />
+          
+          {/* Bottom Snake Wave */}
           <motion.path
-            d="M-100,450 C200,300 400,600 700,450 C1000,300 1200,600 1540,450 L1540,900 L-100,900 Z"
-            fill="rgba(30,30,30,0.6)"
-            animate={{ d: [
-              "M-100,450 C200,300 400,600 700,450 C1000,300 1200,600 1540,450 L1540,900 L-100,900 Z",
-              "M-100,480 C200,350 400,550 700,480 C1000,350 1200,580 1540,480 L1540,900 L-100,900 Z",
-              "M-100,430 C200,280 400,620 700,430 C1000,280 1200,620 1540,430 L1540,900 L-100,900 Z",
-              "M-100,450 C200,300 400,600 700,450 C1000,300 1200,600 1540,450 L1540,900 L-100,900 Z",
-            ]}}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.path
-            d="M-100,350 C300,200 500,500 800,350 C1100,200 1300,500 1540,350 L1540,0 L-100,0 Z"
-            fill="rgba(20,20,20,0.5)"
-            animate={{ d: [
-              "M-100,350 C300,200 500,500 800,350 C1100,200 1300,500 1540,350 L1540,0 L-100,0 Z",
-              "M-100,320 C300,170 500,530 800,320 C1100,170 1300,530 1540,320 L1540,0 L-100,0 Z",
-              "M-100,380 C300,230 500,470 800,380 C1100,230 1300,470 1540,380 L1540,0 L-100,0 Z",
-              "M-100,350 C300,200 500,500 800,350 C1100,200 1300,500 1540,350 L1540,0 L-100,0 Z",
-            ]}}
+            d="M0,900 L1440,900 L1440,500 C1200,600 1000,300 700,500 C400,700 200,400 0,600 Z"
+            fill="black"
+            initial={false}
+            animate={{
+              d: [
+                "M0,900 L1440,900 L1440,500 C1200,600 1000,300 700,500 C400,700 200,400 0,600 Z",
+                "M0,900 L1440,900 L1440,550 C1200,650 1000,350 700,550 C400,750 200,450 0,650 Z",
+                "M0,900 L1440,900 L1440,500 C1200,600 1000,300 700,500 C400,700 200,400 0,600 Z",
+              ]
+            }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           />
+
+          {/* Top Snake Wave */}
+          <motion.path
+            d="M0,0 L1440,0 L1440,400 C1200,300 1000,600 700,400 C400,200 200,500 0,300 Z"
+            fill="black"
+            initial={false}
+            animate={{
+              d: [
+                "M0,0 L1440,0 L1440,400 C1200,300 1000,600 700,400 C400,200 200,500 0,300 Z",
+                "M0,0 L1440,0 L1440,350 C1200,250 1000,550 700,350 C400,150 200,450 0,250 Z",
+                "M0,0 L1440,0 L1440,400 C1200,300 1000,600 700,400 C400,200 200,500 0,300 Z",
+              ]
+            }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          />
+
+          {/* Transparent edges blur effect */}
+          <rect width="100%" height="100%" fill="none" stroke="black" strokeWidth="100" filter="url(#blurFilter)" opacity="0.5" />
         </svg>
+      </div>
+
+      {/* Central grey area "container" */}
+      <div className="absolute inset-0 z-0 flex items-center justify-center">
+        <div 
+          className="w-[90%] h-[80%] bg-neutral-900/40 rounded-[60px]"
+          style={{ 
+            backdropFilter: 'blur(5px)',
+            boxShadow: '0 0 100px rgba(0,0,0,0.5)'
+          }}
+        />
       </div>
 
       {/* Main card */}
